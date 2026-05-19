@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="container">
+    <div class="hero glass">
+        <h1>Find Your <span>Dream Space</span> Today</h1>
+        <p>Discover the best properties for sale and rent in your desired locations with Mero Naya Ghar's premium marketplace.</p>
+        
+        <form class="search-bar" action="{% url 'property_list' %}" method="get">
+            <input type="text" name="q" placeholder="Enter city or neighborhood...">
+            <select name="country">
+                <option value="">Country</option>
+                <option value="NEPAL">Nepal</option>
+                <option value="INDIA">India</option>
+            </select>
+            <select name="type">
+                <option value="">Property Type</option>
+                <option value="HOUSE">House</option>
+                <option value="APARTMENT">Apartment</option>
+                <option value="LAND">Land</option>
+                <option value="OFFICE">Office</option>
+                <option value="SHOP">Shop</option>
+            </select>
+            <button type="submit" class="btn btn-primary" style="border-radius: 0 50px 50px 0; border: none;"><i class="fas fa-search"></i> Search</button>
+        </form>
+    </div>
+
+    <div class="section-title">Featured Properties</div>
+    <div class="property-grid">
+        {% for prop in properties %}
+        <div class="property-card">
+            {% if prop.image %}
+                <img src="{{ prop.image.url }}" alt="{{ prop.title }}" class="property-img">
+            {% else %}
+                <div class="property-img" style="display:flex; align-items:center; justify-content:center; color:#94a3b8;"><i class="fas fa-home fa-3x"></i></div>
+            {% endif %}
+            <div class="property-content">
+                <div class="property-price">NPR {{ prop.price }}</div>
+                <h3 class="property-title">{{ prop.title }}</h3>
+                <div class="property-location"><i class="fas fa-map-marker-alt"></i> {{ prop.location }}</div>
+                <hr style="border:0; border-top:1px solid #e2e8f0; margin:15px 0;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-size: 0.9rem; color:#64748b;">{{ prop.get_property_type_display }}</span>
+                    <a href="{% url 'property_detail' prop.pk %}" class="btn btn-outline" style="padding: 5px 15px; font-size: 0.9rem;">View Details</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p style="text-align: center; width: 100%; color: #64748b;">No featured properties at the moment.</p>
+        {% endfor %}
+    </div>
+    <div style="text-align: center; margin-top: 40px;">
+        <a href="{% url 'property_list' %}" class="btn btn-primary">Browse All Properties</a>
+    </div>
+</section>
+{% endblock %}
