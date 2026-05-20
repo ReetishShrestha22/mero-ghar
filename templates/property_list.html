@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Properties | Mero Naya Ghar{% endblock %}
+
+{% block content %}
+<div class="container" style="margin-bottom: 30px;">
+    <div class="glass" style="padding: 20px; border-radius: 16px; margin-bottom: 30px;">
+        <form class="search-bar" action="" method="get" style="box-shadow: none;">
+            <input type="text" name="q" placeholder="Location keyword..." value="{{ request.GET.q|default:'' }}">
+            <select name="country">
+                <option value="">All Countries</option>
+                <option value="NEPAL" {% if request.GET.country == 'NEPAL' %}selected{% endif %}>Nepal</option>
+                <option value="INDIA" {% if request.GET.country == 'INDIA' %}selected{% endif %}>India</option>
+            </select>
+            <select name="type">
+                <option value="">All Types</option>
+                <option value="HOUSE" {% if request.GET.type == 'HOUSE' %}selected{% endif %}>House</option>
+                <option value="APARTMENT" {% if request.GET.type == 'APARTMENT' %}selected{% endif %}>Apartment</option>
+                <option value="LAND" {% if request.GET.type == 'LAND' %}selected{% endif %}>Land</option>
+                <option value="OFFICE" {% if request.GET.type == 'OFFICE' %}selected{% endif %}>Office</option>
+                <option value="SHOP" {% if request.GET.type == 'SHOP' %}selected{% endif %}>Shop</option>
+            </select>
+            <button type="submit" class="btn btn-primary" style="border-radius: 0 16px 16px 0; border: none;">Filter</button>
+        </form>
+    </div>
+
+    <div class="property-grid">
+        {% for prop in properties %}
+        <div class="property-card">
+            {% if prop.image %}
+                <img src="{{ prop.image.url }}" alt="{{ prop.title }}" class="property-img">
+            {% else %}
+                <div class="property-img" style="display:flex; align-items:center; justify-content:center; color:#94a3b8;"><i class="fas fa-image fa-3x"></i></div>
+            {% endif %}
+            <div class="property-content">
+                <div class="property-price">NPR {{ prop.price }}</div>
+                <h3 class="property-title">{{ prop.title }}</h3>
+                <div class="property-location"><i class="fas fa-map-marker-alt"></i> {{ prop.location }}</div>
+                <hr style="border:0; border-top:1px solid #e2e8f0; margin:15px 0;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-size: 0.9rem; color:#64748b;">{{ prop.get_property_type_display }}</span>
+                    <a href="{% url 'property_detail' prop.pk %}" class="btn btn-outline" style="padding: 5px 15px; font-size: 0.9rem;">View Details</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p style="grid-column: 1 / -1; text-align: center; color: #64748b; font-size: 1.2rem; margin-top: 50px;">No properties found matching your criteria.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
