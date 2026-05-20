@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ property.title }} | Mero Naya Ghar{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="detail-grid">
+        <div class="detail-main glass">
+            {% if property.image %}
+                <img src="{{ property.image.url }}" alt="{{ property.title }}" class="detail-img">
+            {% else %}
+                <div class="detail-img" style="display:flex; align-items:center; justify-content:center; background:#e2e8f0; color:#94a3b8;">
+                    <i class="fas fa-image fa-5x"></i>
+                </div>
+            {% endif %}
+            
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
+                <div>
+                    <h1 style="font-size: 2.5rem; color: var(--dark); margin-bottom: 10px;">{{ property.title }}</h1>
+                    <div style="font-size: 1.1rem; color: #64748b; margin-bottom: 10px;"><i class="fas fa-map-marker-alt"></i> {{ property.location }}</div>
+                    <span style="background: var(--primary-light); color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.9rem;">{{ property.get_property_type_display }}</span>
+                </div>
+                <div style="font-size: 2.5rem; font-weight: 700; color: var(--primary);">
+                    NPR {{ property.price }}
+                </div>
+            </div>
+
+            <h3 style="margin: 30px 0 15px; font-size: 1.5rem;">Description</h3>
+            <p style="line-height: 1.8; color: var(--text);">{{ property.description|linebreaks }}</p>
+            
+            <h3 style="margin: 30px 0 15px; font-size: 1.5rem;">Location Map</h3>
+            <!-- Placeholder for map -->
+            <div style="width: 100%; height: 300px; background: #e2e8f0; border-radius: 16px; display: flex; align-items: center; justify-content: center; color: #94a3b8;">
+                <p><i class="fas fa-map fa-2x" style="margin-bottom: 10px; display:block; text-align:center;"></i> Interactive Map Placeholder</p>
+            </div>
+            
+            <!-- AR/VR View Placeholder -->
+            <div style="margin-top: 30px; text-align: center; padding: 40px; background: linear-gradient(135deg, rgba(20, 184, 166, 0.1), rgba(109, 40, 217, 0.1)); border-radius: 16px; border: 1px solid var(--primary-light);">
+                <i class="fas fa-vr-cardboard fa-3x" style="color: var(--primary); margin-bottom: 15px;"></i>
+                <h3>Virtual Tour Available</h3>
+                <p style="margin-bottom: 20px;">Take a 360° walkthrough of this amazing property from the comfort of your home.</p>
+                <button class="btn btn-primary" onclick="alert('Virtual Tour initializing...')">Start Virtual Tour</button>
+            </div>
+        </div>
+
+        <div class="sidebar glass">
+            <h3 style="margin-bottom: 20px; font-size: 1.5rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px;">Contact Agent</h3>
+            <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 25px;">
+                <div style="width: 60px; height: 60px; border-radius: 50%; background: #cbd5e1; display:flex; align-items:center; justify-content:center; font-size: 1.5rem; color:white;">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div>
+                    <h4 style="font-size: 1.1rem; color: var(--dark);">{{ property.owner.get_full_name|default:property.owner.username }}</h4>
+                    <p style="color: #64748b; font-size: 0.9rem;">Property Owner/Agent</p>
+                </div>
+            </div>
+            
+            <form style="display: flex; flex-direction: column; gap: 15px;">
+                <input type="text" placeholder="Your Name" class="form-control" required style="padding:10px; border-radius:8px; border:1px solid #e2e8f0; outline:none;">
+                <input type="email" placeholder="Your Email" class="form-control" required style="padding:10px; border-radius:8px; border:1px solid #e2e8f0; outline:none;">
+                <textarea placeholder="Message" rows="4" class="form-control" required style="padding:10px; border-radius:8px; border:1px solid #e2e8f0; outline:none; resize:vertical;"></textarea>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+            </form>
+            
+            <div style="margin-top: 30px; text-align: center;">
+                <p style="margin-bottom: 15px; color: var(--text);">Or</p>
+                <button class="btn btn-outline" style="width: 100%;"><i class="fas fa-calendar-check"></i> Book a Visit</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
