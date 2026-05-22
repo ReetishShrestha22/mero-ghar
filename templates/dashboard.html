@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Dashboard | Mero Naya Ghar{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:40px;">
+        <div>
+            <h1 style="font-size:2.5rem; color:var(--dark);">Welcome, {{ user.get_full_name|default:user.username }}!</h1>
+            <p style="color:#64748b; font-size:1.1rem; margin-top:5px;">Role: <span style="background:var(--primary-light); color:white; padding:3px 10px; border-radius:12px; font-size:0.9rem;">{{ user.get_role_display }}</span></p>
+        </div>
+        {% if user.role in 'SELLER,AGENT,ADMIN' %}
+        <a href="#" class="btn btn-primary"><i class="fas fa-plus"></i> Add New Property</a>
+        {% endif %}
+    </div>
+
+    <div class="detail-grid">
+        <div class="detail-main glass" style="padding:40px;">
+            <h3 style="font-size:1.8rem; margin-bottom:20px; border-bottom:1px solid var(--glass-border); padding-bottom:15px;">Your Profile</h3>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:40px;">
+                <div>
+                    <p style="color:#64748b; font-size:0.9rem;">Email Address</p>
+                    <p style="font-size:1.1rem; font-weight:500;">{{ user.email }}</p>
+                </div>
+                <div>
+                    <p style="color:#64748b; font-size:0.9rem;">Date Joined</p>
+                    <p style="font-size:1.1rem; font-weight:500;">{{ user.date_joined|date:"F j, Y" }}</p>
+                </div>
+            </div>
+
+            <h3 style="font-size:1.8rem; margin-bottom:20px; border-bottom:1px solid var(--glass-border); padding-bottom:15px;">
+                {% if user.role == 'BUYER' %}Your Bookings & Favorites{% else %}Your Listings{% endif %}
+            </h3>
+            
+            {% if user.role == 'BUYER' %}
+                <div style="text-align:center; padding:50px 20px; background:rgba(255,255,255,0.4); border-radius:16px;">
+                    <i class="fas fa-calendar-alt fa-3x" style="color:#cbd5e1; margin-bottom:15px;"></i>
+                    <p style="color:#64748b; font-size:1.1rem;">You don't have any property visits booked yet.</p>
+                    <a href="{% url 'property_list' %}" class="btn btn-outline" style="margin-top:20px;">Browse Properties</a>
+                </div>
+            {% else %}
+                {% if user_properties %}
+                    <div class="property-grid" style="grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));">
+                        {% for prop in user_properties %}
+                        <div class="property-card" style="box-shadow:none;">
+                            {% if prop.image %}
+                                <img src="{{ prop.image.url }}" alt="{{ prop.title }}" class="property-img" style="height:180px;">
+                            {% else %}
+                                <div class="property-img" style="height:180px; display:flex; align-items:center; justify-content:center; color:#94a3b8;"><i class="fas fa-image fa-2x"></i></div>
+                            {% endif %}
+                            <div class="property-content" style="padding:15px;">
+                                <h4 style="font-size:1.1rem; margin-bottom:5px; color:var(--dark);">{{ prop.title }}</h4>
+                                <div style="color:var(--primary); font-weight:700; margin-bottom:10px;">NPR {{ prop.price }}</div>
+                                <div style="display:flex; justify-content:space-between;">
+                                    <span style="font-size:0.8rem; background:#e2e8f0; padding:2px 8px; border-radius:10px;">{{ prop.get_property_type_display }}</span>
+                                    <a href="{% url 'property_detail' prop.pk %}" style="font-size:0.9rem; color:var(--primary); text-decoration:none; font-weight:500;">View</a>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div style="text-align:center; padding:50px 20px; background:rgba(255,255,255,0.4); border-radius:16px;">
+                        <i class="fas fa-home fa-3x" style="color:#cbd5e1; margin-bottom:15px;"></i>
+                        <p style="color:#64748b; font-size:1.1rem;">You haven't listed any properties yet.</p>
+                    </div>
+                {% endif %}
+            {% endif %}
+        </div>
+        
+        <div class="sidebar glass" style="padding:30px;">
+            <h3 style="font-size:1.5rem; margin-bottom:20px; border-bottom:1px solid var(--glass-border); padding-bottom:10px;">Quick Actions</h3>
+            <ul style="list-style:none; display:flex; flex-direction:column; gap:15px;">
+                <li><a href="#" style="text-decoration:none; color:var(--text); display:flex; align-items:center; gap:10px; font-weight:500;"><i class="fas fa-user-edit" style="color:var(--primary); width:20px;"></i> Edit Profile</a></li>
+                <li><a href="#" style="text-decoration:none; color:var(--text); display:flex; align-items:center; gap:10px; font-weight:500;"><i class="fas fa-key" style="color:var(--primary); width:20px;"></i> Change Password</a></li>
+                <li><a href="#" style="text-decoration:none; color:var(--text); display:flex; align-items:center; gap:10px; font-weight:500;"><i class="fas fa-bell" style="color:var(--primary); width:20px;"></i> Notifications <span style="background:#ef4444; color:white; font-size:0.7rem; padding:2px 6px; border-radius:10px; margin-left:auto;">3</span></a></li>
+                <li style="margin-top:20px;"><a href="{% url 'logout' %}" class="btn btn-outline" style="width:100%; text-align:center;">Log Out</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
