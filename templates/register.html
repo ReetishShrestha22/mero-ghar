@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Sign Up | Mero Naya Ghar{% endblock %}
+
+{% block content %}
+<div class="container" style="display:flex; justify-content:center; align-items:center; min-height:80vh; margin:40px auto;">
+    <div class="glass" style="padding:40px; border-radius:24px; width:100%; max-width:600px;">
+        <h2 style="text-align:center; margin-bottom:10px; font-size:2rem; color:var(--dark);">Create an Account</h2>
+        <p style="text-align:center; color:#64748b; margin-bottom:30px;">Join Mero Naya Ghar to buy, sell, or rent properties seamlessly.</p>
+        
+        <form method="post" style="display:flex; flex-direction:column; gap:20px;">
+            {% csrf_token %}
+            {% if form.errors %}
+                <div style="background:#fee2e2; color:#ef4444; padding:15px; border-radius:8px;">
+                    Please correct the errors below.
+                </div>
+            {% endif %}
+            
+            {% for field in form %}
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                    <label style="font-weight:500;">{{ field.label }} {% if field.field.required %}*{% endif %}</label>
+                    {{ field }}
+                    {% if field.help_text %}
+                        <small style="color:#64748b; font-size:0.8rem;">{{ field.help_text|safe }}</small>
+                    {% endif %}
+                    {% for error in field.errors %}
+                        <small style="color:#ef4444; font-size:0.85rem;">{{ error }}</small>
+                    {% endfor %}
+                    <style>
+                        #id_{{ field.name }} {
+                            width:100%; padding:15px; border:1px solid rgba(0,0,0,0.1); border-radius:12px; background:rgba(255,255,255,0.5); outline:none; transition:all 0.3s;
+                        }
+                        #id_{{ field.name }}:focus {
+                            border-color:var(--primary); background:white;
+                        }
+                    </style>
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary" style="width:100%; font-size:1.1rem; margin-top:10px;">Sign Up</button>
+        </form>
+        <p style="text-align:center; margin-top:25px; color:#64748b;">Already have an account? <a href="{% url 'login' %}" style="color:var(--primary); font-weight:600; text-decoration:none;">Log In</a></p>
+    </div>
+</div>
+{% endblock %}
